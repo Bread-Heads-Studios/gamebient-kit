@@ -1,0 +1,12 @@
+[package]
+name = "gx-audio"
+description = "The Gamebient house chip: a deterministic chip synth, tracker, house SFX programs and WAV baking."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+# Only AudioSource is used; the game's own bevy enables "wav" to decode it.
+bevy = { workspace = true, features = ["bevy_audio"] }
