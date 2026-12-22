@@ -1,0 +1,11 @@
+[package]
+name = "gx-look-build"
+description = "Build-time half of Look Packs: embeds a game's assets/looks/ and owns the naming, hash and web-split rules."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+blake3.workspace = true

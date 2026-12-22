@@ -1,0 +1,27 @@
+[package]
+name = "gx-ui"
+description = "The menu kit every game shares: cards, fitted text, fades, the studio logo and the short path to first play."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+bevy = { workspace = true, features = [
+    "bevy_asset",
+    "bevy_color",
+    "bevy_image",
+    "bevy_log",
+    "bevy_state",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_window",
+    "png",
+    "std",
+] }
+gamebient-input.workspace = true
+gx-look.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+web-sys = { workspace = true, features = ["Location", "Navigator", "Storage", "Window"] }

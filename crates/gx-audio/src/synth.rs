@@ -1,5 +1,4 @@
-// Palette functions are public API for games copying this template; not all are
-// used by the template itself.
+// A palette: no game uses all of it.
 #![allow(dead_code)]
 
 use std::f32::consts::TAU;
@@ -25,7 +24,7 @@ pub fn generate(duration_secs: f32, f: impl Fn(f32) -> f32) -> AudioSource {
 }
 
 /// Linear decay envelope from 1.0 at t=0 to 0.0 at t=dur.
-fn env_decay(t: f32, dur: f32) -> f32 {
+pub fn env_decay(t: f32, dur: f32) -> f32 {
     (1.0 - t / dur).max(0.0)
 }
 
@@ -101,13 +100,17 @@ pub fn thud() -> AudioSource {
     })
 }
 
-/// Deterministic white-noise burst (index-hash noise; no rand dependency).
+/// Deterministic white-noise sample at time `t` in [-1, 1] (index-hash
+/// noise; no rand dependency). Building block for composed effects.
+pub fn noise_sample(t: f32) -> f32 {
+    let x = (t * SAMPLE_RATE as f32) as u32;
+    let h = x.wrapping_mul(2_654_435_761).rotate_left(13) ^ x;
+    (h % 20_000) as f32 / 10_000.0 - 1.0
+}
+
+/// Deterministic white-noise burst.
 pub fn noise_burst(dur: f32) -> AudioSource {
-    generate(dur, move |t| {
-        let x = (t * SAMPLE_RATE as f32) as u32;
-        let h = x.wrapping_mul(2_654_435_761).rotate_left(13) ^ x;
-        ((h % 20_000) as f32 / 10_000.0 - 1.0) * env_decay(t, dur)
-    })
+    generate(dur, move |t| noise_sample(t) * env_decay(t, dur))
 }
 
 /// Seconds per arpeggio note.

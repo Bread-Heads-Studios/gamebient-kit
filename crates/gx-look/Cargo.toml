@@ -1,0 +1,47 @@
+[package]
+name = "gx-look"
+description = "Look Packs: a game's look as data. Presentation only; the sim never reads it."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+build = "build.rs"
+
+[features]
+# The parts that need `StandardMaterial` and lights: `glow`, `LookLight`,
+# `LookAmbient` and the 3D retint. A game without bevy_pbr leaves it off.
+pbr = ["bevy/bevy_pbr", "bevy/bevy_light"]
+# The editor's `look.preview` side (`editor.rs`). Never for shipping bundles.
+editor = []
+
+[dependencies]
+bevy = { workspace = true, features = [
+    "bevy_asset",
+    "bevy_audio",
+    "bevy_camera",
+    "bevy_color",
+    "bevy_image",
+    "bevy_log",
+    "bevy_mesh",
+    "bevy_render",
+    "bevy_sprite",
+    "bevy_sprite_render",
+    "bevy_state",
+    "bevy_text",
+    "bevy_ui",
+    "bevy_ui_render",
+    "bevy_window",
+    "png",
+    "std",
+] }
+blake3.workspace = true
+gamebient-input.workspace = true
+gx-look-build.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+js-sys.workspace = true
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = ["Location", "Response", "Window"] }
